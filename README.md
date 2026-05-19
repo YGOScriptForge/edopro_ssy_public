@@ -1,21 +1,31 @@
 # ProjectIgnis — Saint Seiya (Bronze + Black Saints)
 
-EDOPro content pack with **54** cards from:
+EDOPro content pack with **54** custom cards for two pre-built decks:
 
-- `Saint Seiya - Black Saints.ydk`: 23 unique ids
-- `Saint Seiya - Bronze Only.ydk`: 31 unique ids
+- `Saint Seiya - Black Saints.ydk` — 23 unique card IDs
+- `Saint Seiya - Bronze Only.ydk` — 31 unique card IDs
 
-Requires a full [Project Ignis / EDOPro](https://github.com/edo9300/edopro) install (official `cards.cdb`, core scripts, etc.).
+This pack does **not** replace the official game database. You need a full Project Ignis / EDOPro install (official `cards.cdb`, core scripts, and assets).
 
 ## Install
 
-Add to `config/user_configs.json` (merge with existing `repos`):
+### 1. Install Project Ignis / EDOPro
+
+Download and install the client from the official page (use the installer for your platform):
+
+**https://projectignis.github.io/download.html**
+
+Follow the instructions on that page. After installation, launch EDOPro once so it can set up folders and update base files.
+
+### 2. Add this content repository
+
+Open `config/user_configs.json` in your EDOPro install folder and merge the entry below into the existing `repos` array (keep any repos you already have):
 
 ```json
 {
   "repos": [
     {
-      "url": "https://github.com/sambranaivan/edopro_ssy_public.git",
+      "url": "https://github.com/YGOScriptForge/edopro_ssy_public.git",
       "repo_name": "Saint Seiya (public)",
       "repo_path": "repositories/edopro_ssy_public",
       "data_path": "",
@@ -29,35 +39,44 @@ Add to `config/user_configs.json` (merge with existing `repos`):
 }
 ```
 
-Local folder (no Git): set `"not_git_repo": true`, point `repo_path` at this directory, `"should_update": false`.
+A ready-to-copy snippet is also in `user_configs.repos.example.json`.
 
-Restart the client after the repository finishes syncing (Repositories tab).
+### 3. Sync and restart
+
+1. Restart EDOPro.
+2. Open **Repositories** and wait until **Saint Seiya (public)** finishes downloading or updating.
+3. Restart the client again so card scripts, images, and lists load correctly.
+
+Cards and assets are read from `repositories/edopro_ssy_public/` under your install directory.
 
 ## Decks
 
-Import from `decks/`:
+After the repository has synced:
 
-- `Saint Seiya - Bronze Only.ydk`
-- `Saint Seiya - Black Saints.ydk`
+1. In EDOPro, open **Deck** (Deck Manager).
+2. Use **Import** (or **Open**) and browse to:
+   - `repositories/edopro_ssy_public/decks/Saint Seiya - Bronze Only.ydk`
+   - `repositories/edopro_ssy_public/decks/Saint Seiya - Black Saints.ydk`
+3. Save each deck if you want it in your local deck list.
 
-Optional banlist: `lflists/saint-seiya-decks.lflist.conf` (whitelist mode).
+**Optional banlist (whitelist):** when editing or dueling with these decks, select `saint-seiya-decks` from the banlist menu. The file lives at `repositories/edopro_ssy_public/lflists/saint-seiya-decks.lflist.conf` and restricts play to cards included in this pack.
 
-## WindBot
+## WindBot (AI opponents)
 
-Copy into your EDOPro `WindBot/` folder (see `windbot/README.txt`):
+WindBot must already work in your EDOPro build (Windows installer includes AI support; see the [download page](https://projectignis.github.io/download.html) for other platforms).
 
-- `windbot/Executors/*.dll` → `WindBot/Executors/`
-- `windbot/Decks/AI_*.ydk` → `WindBot/Decks/`
-- Merge `windbot/bots.json` entries into `WindBot/bots.json` (SSY Bronze Saints + SSY Black Saints)
+After the content repository has synced, copy files from this repo’s `windbot/` folder into your game’s `WindBot/` folder (**merge** — do not replace the whole `bots.json`):
 
-Requires a WindBot build that loads external executor plugins from `WindBot/Executors/`.
+| From (this repo) | To (EDOPro install) |
+|------------------|----------------------|
+| `windbot/Executors/*.dll` | `WindBot/Executors/` |
+| `windbot/Decks/AI_*.ydk` | `WindBot/Decks/` |
+| `windbot/bots.json` (two entries only) | merge into `WindBot/bots.json` |
 
-## Regenerate from ProjectIgnis source
+**Merge `bots.json`:** open both files, copy the two bot objects (`SSY Bronze Saints` and `SSY Black Saints`) from this repo’s `windbot/bots.json`, and paste them inside the `bots` array in your install’s `WindBot/bots.json` (before the closing `]`). Do not delete existing bots.
 
-```bash
-python tools/publish_saint_seiya_decks_repo.py
-```
+Then restart EDOPro (and WindBot if it runs separately).
 
-## Card IDs
+In-game, start a duel against WindBot and pick **SSY Bronze Saints** or **SSY Black Saints** from the AI list. If setup failed, the log may show `Deck not found` for `SaintSeiyaBronzeOnly` or `SaintSeiyaBlackSaints`.
 
-922100000, 922100001, 922100002, 922100003, 922100004, 922100005, 922100006, 922100007, 922100008, 922100009, 922100010, 922100011, 922100041, 922100042, 922100043, 922100044, 922100045, 922100046, 922100047, 922100048, 922100049, 922100050, 922100079, 922100081, 922100082, 922100086, 922100088, 922100092, 922100101, 922100103, 922100148, 922100149, 922100150, 922100151, 922100152, 922100153, 922100154, 922100155, 922100156, 922100157, 922100158, 922100159, 922100160, 922100161, 922100162, 922100163, 922100164, 922100165, 922100166, 922100168, 922100169, 922100170, 922100171, 922100303
+More detail: `windbot/README.txt`.
